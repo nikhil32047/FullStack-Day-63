@@ -1,0 +1,56 @@
+Day 63:
+===========
+
+a) Regex Object for Gmail Account
+======================================
+A Gmail account regex is used to validate Gmail email IDs.
+
+Rules:
+Starts with letters/numbers/dots
+Ends with @gmail.com
+No spaces
+
+Regex Pattern:
+
+import re
+
+gmail_pattern = re.compile(r"[a-zA-Z0-9._]+@gmail\.com")
+
+email = "user.name@gmail.com"
+if gmail_pattern.fullmatch(email):
+    print("Valid Gmail account")
+else:
+    print("Invalid Gmail account")
+
+Key Points:
++ allows multiple characters
+\. matches dot literally
+fullmatch() ensures complete validation
+Used in login and signup forms
+
+
+b) Web Scraping in Python
+================================
+Web scraping is the process of extracting data from websites automatically.
+Python commonly uses:
+
+requests → fetch web pages
+
+BeautifulSoup → parse HTML
+
+re → extract patterns
+
+Example:
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+res = requests.get(url)
+
+soup = BeautifulSoup(res.text, "html.parser")
+print(soup.title.text)
+
+Key Points:
+Used for data collection
+Follows website policies (robots.txt)
+Widely used in data analytics & automation.
